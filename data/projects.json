@@ -3,64 +3,181 @@
     {
       "title": "Multi-Agent RL for Cooperative UAV Navigation",
       "description": "Bachelor's thesis: MAPPO implemented from scratch in PyTorch to coordinate a drone fleet towards a shared hangar, benchmarked against centralized PPO.",
-      "tags": ["Python", "PyTorch", "Reinforcement Learning"],
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Reinforcement Learning"
+      ],
       "repo": "https://github.com/NoT-Guerra/Tesi_Implementazione_MAPPO_UAV",
       "featured": true
     },
     {
       "title": "Tracket Calorie",
       "description": "Full-stack calorie and macro tracker that models cooking methods and absorbed fats, with Open Food Facts search, PDF export and Docker Compose.",
-      "tags": ["JavaScript", "React", "Node.js", "Docker"],
+      "tags": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Docker"
+      ],
       "repo": "https://github.com/NoT-Guerra/Tracket_calorie",
       "featured": true
     },
     {
       "title": "Expense Tracker CSV",
       "description": "Local-first CLI that imports bank CSV exports via YAML profiles, categorizes with regex rules, de-duplicates into SQLite and plots monthly reports.",
-      "tags": ["Python", "SQLite", "CLI"],
+      "tags": [
+        "Python",
+        "SQLite",
+        "CLI"
+      ],
       "repo": "https://github.com/NoT-Guerra/expense-tracker-csv"
     },
     {
       "title": "Hate Speech Classifier",
       "description": "Hate speech vs offensive language classification of tweets with TF-IDF and linear models. Rebuild of a Maggioli Bootcamp 2022 team project.",
-      "tags": ["Python", "Machine Learning", "NLP"],
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "NLP"
+      ],
       "repo": "https://github.com/NoT-Guerra/hate-speech-classifier"
     },
     {
       "title": "daily-cli",
       "description": "Terminal morning briefing (weather, calendar, tasks, reminders) built from pluggable providers configured in TOML.",
-      "tags": ["Python", "CLI"],
+      "tags": [
+        "Python",
+        "CLI"
+      ],
       "repo": "https://github.com/NoT-Guerra/daily-cli"
+    },
+    {
+      "title": "Wardrobe Outfit App",
+      "description": "Digital wardrobe with background removal, colour detection, drag-and-drop outfit composer and weather-aware suggestions.",
+      "tags": [
+        "React",
+        "Python",
+        "FastAPI",
+        "Docker"
+      ],
+      "repo": "https://github.com/NoT-Guerra/wardrobe-outfit-app"
+    },
+    {
+      "title": "Voice Assistant",
+      "description": "Python voice assistant: ElevenLabs speech-to-text and voice, Claude for the answers, with a text mode for development.",
+      "tags": [
+        "Python",
+        "AI"
+      ],
+      "repo": "https://github.com/NoT-Guerra/voice-assistant"
+    },
+    {
+      "title": "Cafe Finder",
+      "description": "Find cafés near you on an OpenStreetMap map with Overpass search, distance sorting and amenity filters. No API key needed.",
+      "tags": [
+        "JavaScript",
+        "Maps"
+      ],
+      "repo": "https://github.com/NoT-Guerra/cafe-finder",
+      "demo": "https://not-guerra.github.io/cafe-finder/"
+    },
+    {
+      "title": "Amazon Bestsellers Analysis",
+      "description": "Exploratory and statistical analysis of Amazon's top 50 books 2009-2019 with pandas and SciPy.",
+      "tags": [
+        "Python",
+        "Data Analysis"
+      ],
+      "repo": "https://github.com/NoT-Guerra/amazon-bestsellers-analysis"
+    },
+    {
+      "title": "Meal Planner",
+      "description": "CLI that builds weekly meal plans from YAML recipes and a shopping list with unit conversion, pantry and aisles.",
+      "tags": [
+        "Python",
+        "CLI"
+      ],
+      "repo": "https://github.com/NoT-Guerra/meal-planner"
+    },
+    {
+      "title": "Workout Logger",
+      "description": "Strength training log on SQLite with personal records, estimated 1RM, progress charts and CSV/JSON import-export.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "CLI"
+      ],
+      "repo": "https://github.com/NoT-Guerra/workout-logger"
     },
     {
       "title": "University Marketplace",
       "description": "Marketplace where students buy and sell textbooks and PDF notes, with admin panel and CSRF-protected API.",
-      "tags": ["PHP", "MySQL", "Docker"],
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Docker"
+      ],
       "repo": "https://github.com/NoT-Guerra/Elaborato_Web"
     },
     {
       "title": "Vehicle Rental Database",
       "description": "19-table relational design for peer-to-peer vehicle rentals, analytical SQL queries and a PHP/PDO front end.",
-      "tags": ["MySQL", "PHP", "Docker"],
+      "tags": [
+        "MySQL",
+        "PHP",
+        "Docker"
+      ],
       "repo": "https://github.com/NoT-Guerra/Elaborato-di-DataBase"
     },
     {
       "title": "Obesity Level Classification",
       "description": "ML pipeline with nested cross-validation and a leakage-free experiment that uses lifestyle features only.",
-      "tags": ["Python", "Machine Learning"],
+      "tags": [
+        "Python",
+        "Machine Learning"
+      ],
       "repo": "https://github.com/NoT-Guerra/NoT-Guerra-ProgettoDataIntensiveClassificazioneLivelliObesita"
     },
     {
       "title": "Agro-Bot",
       "description": "2D farm management game in Java and Swing: fly a drone to plow, sow, water and sell crops. MVC, multithreaded game loop, JUnit 5.",
-      "tags": ["Java", "OOP"],
+      "tags": [
+        "Java",
+        "OOP"
+      ],
       "repo": "https://github.com/NoT-Guerra/OOP26-agro-bot"
     }
   ],
   "skills": {
-    "Languages": ["Java", "Python", "C", "JavaScript", "PHP", "SQL"],
-    "Web": ["React", "Node.js / Express", "Bootstrap", "REST APIs"],
-    "Data & ML": ["PyTorch", "Gymnasium", "Stable-Baselines3", "scikit-learn", "XGBoost", "pandas"],
-    "Tools": ["Git", "Docker", "GitHub Actions", "MySQL / MariaDB", "Linux"]
+    "Languages": [
+      "Java",
+      "Python",
+      "C",
+      "JavaScript",
+      "PHP",
+      "SQL"
+    ],
+    "Web": [
+      "React",
+      "Node.js / Express",
+      "Bootstrap",
+      "REST APIs"
+    ],
+    "Data & ML": [
+      "PyTorch",
+      "Gymnasium",
+      "Stable-Baselines3",
+      "scikit-learn",
+      "XGBoost",
+      "pandas"
+    ],
+    "Tools": [
+      "Git",
+      "Docker",
+      "GitHub Actions",
+      "MySQL / MariaDB",
+      "Linux"
+    ]
   }
 }
