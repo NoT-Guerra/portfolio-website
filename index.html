@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nicholas Guerra · Software Engineer</title>
+  <meta name="description" content="Portfolio of Nicholas Guerra, Computer Science and Engineering graduate (University of Bologna). Software engineering, reinforcement learning and motorsport software.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+    else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top">NG<span>.</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark theme">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero container">
+      <p class="eyebrow">Software Engineer · Bologna / Cesena, Italy</p>
+      <h1>Hi, I'm <span class="accent">Nicholas Guerra</span>.</h1>
+      <p class="lead">I build software end to end, from databases to user interfaces, and I'm passionate about
+        <strong>reinforcement learning</strong>, <strong>data-driven engineering</strong> and
+        <strong>motorsport</strong> software: telemetry, race strategy and simulation.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/NoT-Guerra" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <div class="about-grid">
+        <p>I graduated in <strong>Computer Science and Engineering</strong> at the University of Bologna
+          (Cesena campus) in November 2026. My bachelor's thesis implemented <strong>Multi-Agent PPO</strong>
+          from scratch to coordinate a fleet of drones, and during my internship I applied PPO to rank
+          anomalies from user feedback behind a Flask dashboard.</p>
+        <p>I enjoy turning messy data into decisions, writing tested and readable code, and shipping
+          things that run with one command (Docker, CI). I'm looking for a role as a
+          <strong>software engineer</strong> or as a <strong>software / data engineer in motorsport</strong>.</p>
+      </div>
+      <ul class="facts">
+        <li><span>🎓</span> B.Sc. Computer Science and Engineering, UniBo, 2026</li>
+        <li><span>🤖</span> Thesis: Multi-Agent RL for cooperative UAV navigation</li>
+        <li><span>🏎️</span> Interested in race engineering and telemetry</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="container section">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by tag" id="filters"></div>
+      <div class="grid" id="project-grid" aria-live="polite">
+        <noscript><p>Enable JavaScript to see the project list, or browse <a href="https://github.com/NoT-Guerra?tab=repositories">my repositories on GitHub</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="skills" class="container section">
+      <h2>Skills</h2>
+      <div class="skills" id="skills-list"></div>
+    </section>
+
+    <section id="contact" class="container section contact">
+      <h2>Contact</h2>
+      <p>Open to opportunities in software engineering and motorsport. The fastest way to reach me:</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:nicho.guerra04@gmail.com">nicho.guerra04@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>© <span id="year"></span> Nicholas Guerra · Built with plain HTML, CSS and JavaScript · <a href="https://github.com/NoT-Guerra/portfolio-website">Source</a></p>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
