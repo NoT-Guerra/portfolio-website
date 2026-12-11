@@ -1,0 +1,66 @@
+{
+  "projects": [
+    {
+      "title": "Multi-Agent RL for Cooperative UAV Navigation",
+      "description": "Bachelor's thesis: MAPPO implemented from scratch in PyTorch to coordinate a drone fleet towards a shared hangar, benchmarked against centralized PPO.",
+      "tags": ["Python", "PyTorch", "Reinforcement Learning"],
+      "repo": "https://github.com/NoT-Guerra/Tesi_Implementazione_MAPPO_UAV",
+      "featured": true
+    },
+    {
+      "title": "Tracket Calorie",
+      "description": "Full-stack calorie and macro tracker that models cooking methods and absorbed fats, with Open Food Facts search, PDF export and Docker Compose.",
+      "tags": ["JavaScript", "React", "Node.js", "Docker"],
+      "repo": "https://github.com/NoT-Guerra/Tracket_calorie",
+      "featured": true
+    },
+    {
+      "title": "Expense Tracker CSV",
+      "description": "Local-first CLI that imports bank CSV exports via YAML profiles, categorizes with regex rules, de-duplicates into SQLite and plots monthly reports.",
+      "tags": ["Python", "SQLite", "CLI"],
+      "repo": "https://github.com/NoT-Guerra/expense-tracker-csv"
+    },
+    {
+      "title": "Hate Speech Classifier",
+      "description": "Hate speech vs offensive language classification of tweets with TF-IDF and linear models. Rebuild of a Maggioli Bootcamp 2022 team project.",
+      "tags": ["Python", "Machine Learning", "NLP"],
+      "repo": "https://github.com/NoT-Guerra/hate-speech-classifier"
+    },
+    {
+      "title": "daily-cli",
+      "description": "Terminal morning briefing (weather, calendar, tasks, reminders) built from pluggable providers configured in TOML.",
+      "tags": ["Python", "CLI"],
+      "repo": "https://github.com/NoT-Guerra/daily-cli"
+    },
+    {
+      "title": "University Marketplace",
+      "description": "Marketplace where students buy and sell textbooks and PDF notes, with admin panel and CSRF-protected API.",
+      "tags": ["PHP", "MySQL", "Docker"],
+      "repo": "https://github.com/NoT-Guerra/Elaborato_Web"
+    },
+    {
+      "title": "Vehicle Rental Database",
+      "description": "19-table relational design for peer-to-peer vehicle rentals, analytical SQL queries and a PHP/PDO front end.",
+      "tags": ["MySQL", "PHP", "Docker"],
+      "repo": "https://github.com/NoT-Guerra/Elaborato-di-DataBase"
+    },
+    {
+      "title": "Obesity Level Classification",
+      "description": "ML pipeline with nested cross-validation and a leakage-free experiment that uses lifestyle features only.",
+      "tags": ["Python", "Machine Learning"],
+      "repo": "https://github.com/NoT-Guerra/NoT-Guerra-ProgettoDataIntensiveClassificazioneLivelliObesita"
+    },
+    {
+      "title": "Agro-Bot",
+      "description": "2D farm management game in Java and Swing: fly a drone to plow, sow, water and sell crops. MVC, multithreaded game loop, JUnit 5.",
+      "tags": ["Java", "OOP"],
+      "repo": "https://github.com/NoT-Guerra/OOP26-agro-bot"
+    }
+  ],
+  "skills": {
+    "Languages": ["Java", "Python", "C", "JavaScript", "PHP", "SQL"],
+    "Web": ["React", "Node.js / Express", "Bootstrap", "REST APIs"],
+    "Data & ML": ["PyTorch", "Gymnasium", "Stable-Baselines3", "scikit-learn", "XGBoost", "pandas"],
+    "Tools": ["Git", "Docker", "GitHub Actions", "MySQL / MariaDB", "Linux"]
+  }
+}
