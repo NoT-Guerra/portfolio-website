@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { certificationsHtml, collectTags, escapeHtml, filterProjects, initials, projectCard } from "../assets/js/projects.js";
+import { createHash } from "node:crypto";
+
+import { certificationsHtml, collectTags, escapeHtml, filterProjects, initials, projectCard, safeUrl } from "../assets/js/projects.js";
 
 const sample = [
   { title: "A", description: "a", tags: ["Python", "ML"] },
@@ -72,4 +74,23 @@ test("projects.json is valid and complete", () => {
   assert.ok(Array.isArray(data.certifications));
   for (const c of data.certifications) assert.ok(c.title && c.issuer, "certification needs title and issuer");
   assert.ok(Object.keys(data.skills).length > 0);
+});
+
+test("safeUrl keeps http(s) and relative links, drops script URLs", () => {
+  assert.equal(safeUrl("https://github.com/x"), "https://github.com/x");
+  assert.equal(safeUrl("assets/img/a.jpg"), "assets/img/a.jpg");
+  assert.equal(safeUrl("javascript:alert(1)"), "");
+  assert.equal(safeUrl(" JavaScript:alert(1)"), "");
+  assert.equal(safeUrl("data:text/html,x"), "");
+  assert.equal(safeUrl("//evil.example"), "");
+  assert.equal(safeUrl(undefined), "");
+  const html = projectCard({ title: "t", description: "d", repo: "javascript:alert(1)" });
+  assert.ok(!html.includes("javascript:"));
+});
+
+test("Content-Security-Policy hash matches the inline theme script", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const hash = createHash("sha256").update(inline).digest("base64");
+  assert.ok(html.includes(`'sha256-${hash}'`), "update the CSP hash in index.html");
 });
