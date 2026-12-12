@@ -61,8 +61,9 @@ test("projects.json is valid and complete", () => {
   const data = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url)));
   assert.ok(data.projects.length > 0);
   for (const p of data.projects) {
-    for (const key of ["title", "description", "tags", "repo"]) assert.ok(p[key], `${p.title}: missing ${key}`);
-    assert.match(p.repo, /^https:\/\/github\.com\/NoT-Guerra\//);
+    for (const key of ["title", "description", "tags"]) assert.ok(p[key], `${p.title}: missing ${key}`);
+    // repo is optional: projects whose repository is still private have no "Code" link
+    if (p.repo) assert.match(p.repo, /^https:\/\/github\.com\/NoT-Guerra\//);
   }
   for (const p of [...data.projects, ...data.hackathons]) {
     if (p.image) assert.ok(existsSync(new URL(`../${p.image}`, import.meta.url)), `${p.title}: missing image ${p.image}`);
