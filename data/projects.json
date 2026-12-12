@@ -2,13 +2,66 @@
   "projects": [
     {
       "title": "Multi-Agent RL for Cooperative UAV Navigation",
-      "description": "Bachelor's thesis: MAPPO implemented from scratch in PyTorch to coordinate a drone fleet towards a shared hangar, benchmarked against centralized PPO.",
+      "description": "Bachelor's thesis. MAPPO written from scratch in PyTorch (centralized training, decentralized execution) to coordinate a drone fleet towards a shared hangar while avoiding obstacles and collisions, benchmarked against centralized PPO over several seeds.",
       "tags": [
         "Python",
         "PyTorch",
         "Reinforcement Learning"
       ],
       "repo": "https://github.com/NoT-Guerra/Tesi_Implementazione_MAPPO_UAV",
+      "image": "assets/img/projects/mappo-uav.jpg",
+      "label": "Thesis",
+      "featured": true
+    },
+    {
+      "title": "Race Strategy Simulator",
+      "description": "Lap-by-lap race simulator with tyre degradation, fuel and pit-loss models calibrated on real F1 data. Monte Carlo runs with random Safety Cars compare one-stop and two-stop plans, and a Q-learning agent learns when to pit.",
+      "tags": [
+        "Python",
+        "Motorsport",
+        "Reinforcement Learning"
+      ],
+      "repo": "https://github.com/NoT-Guerra/race-strategy-simulator",
+      "image": "assets/img/projects/race-strategy.jpg",
+      "label": "Motorsport",
+      "featured": true
+    },
+    {
+      "title": "F1 Telemetry Analysis",
+      "description": "FastF1 pipeline that turns a race into an engineering report: fastest-lap telemetry overlays (speed, throttle, brake, gear, live gap), minisector maps, race pace, tyre degradation per stint and representative pit loss.",
+      "tags": [
+        "Python",
+        "Motorsport",
+        "Data Analysis"
+      ],
+      "repo": "https://github.com/NoT-Guerra/f1-telemetry-analysis",
+      "image": "assets/img/projects/f1-telemetry.jpg",
+      "label": "Motorsport",
+      "featured": true
+    },
+    {
+      "title": "RL Anomaly Ranking",
+      "description": "From my internship: a PPO agent re-ranks detected anomalies using the analyst's feedback (relevant / not relevant), served through a Flask dashboard. Published with the public Uber fares dataset and synthetic data.",
+      "tags": [
+        "Python",
+        "Reinforcement Learning",
+        "Flask",
+        "Docker"
+      ],
+      "repo": "https://github.com/NoT-Guerra/rl-anomaly-ranking",
+      "image": "assets/img/projects/rl-anomaly.jpg",
+      "label": "Internship",
+      "featured": true
+    },
+    {
+      "title": "PitStop",
+      "description": "Niche map app for the small things you need right now: drinking water, public toilets, phone top-ups, vending machines, cigarettes, condoms and cafés, from OpenStreetMap data. No API key, no tracking.",
+      "tags": [
+        "JavaScript",
+        "Maps"
+      ],
+      "repo": "https://github.com/NoT-Guerra/pitstop",
+      "image": "assets/img/projects/pitstop.jpg",
       "featured": true
     },
     {
@@ -21,7 +74,60 @@
         "Docker"
       ],
       "repo": "https://github.com/NoT-Guerra/Tracket_calorie",
+      "image": "assets/img/projects/tracket.jpg",
       "featured": true
+    },
+    {
+      "title": "University Marketplace",
+      "description": "Marketplace where students buy and sell textbooks and PDF notes, with admin panel and CSRF-protected API.",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Docker"
+      ],
+      "repo": "https://github.com/NoT-Guerra/Elaborato_Web",
+      "image": "assets/img/projects/marketplace.jpg"
+    },
+    {
+      "title": "Vehicle Rental Database",
+      "description": "19-table relational design for peer-to-peer vehicle rentals, analytical SQL queries and a PHP/PDO front end.",
+      "tags": [
+        "MySQL",
+        "PHP",
+        "Docker"
+      ],
+      "repo": "https://github.com/NoT-Guerra/Elaborato-di-DataBase",
+      "image": "assets/img/projects/vehicle-db.jpg"
+    },
+    {
+      "title": "Agro-Bot",
+      "description": "2D farm management game in Java and Swing: fly a drone to plow, sow, water and sell crops. MVC, multithreaded game loop, JUnit 5.",
+      "tags": [
+        "Java",
+        "OOP"
+      ],
+      "repo": "https://github.com/NoT-Guerra/OOP26-agro-bot",
+      "image": "assets/img/projects/agro-bot.jpg"
+    },
+    {
+      "title": "Obesity Level Classification",
+      "description": "ML pipeline with nested cross-validation and a leakage-free experiment that uses lifestyle features only.",
+      "tags": [
+        "Python",
+        "Machine Learning"
+      ],
+      "repo": "https://github.com/NoT-Guerra/NoT-Guerra-ProgettoDataIntensiveClassificazioneLivelliObesita"
+    },
+    {
+      "title": "Hate Speech Classifier",
+      "description": "Hate speech vs offensive language classification of tweets (Davidson et al., 2017) with TF-IDF features and linear models.",
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "NLP"
+      ],
+      "repo": "https://github.com/NoT-Guerra/hate-speech-classifier",
+      "image": "assets/img/projects/hate-classifier.jpg"
     },
     {
       "title": "Expense Tracker CSV",
@@ -31,26 +137,29 @@
         "SQLite",
         "CLI"
       ],
-      "repo": "https://github.com/NoT-Guerra/expense-tracker-csv"
+      "repo": "https://github.com/NoT-Guerra/expense-tracker-csv",
+      "image": "assets/img/projects/expense.jpg"
     },
     {
-      "title": "Hate Speech Classifier",
-      "description": "Hate speech vs offensive language classification of tweets with TF-IDF and linear models. Rebuild of a Maggioli Bootcamp 2022 team project.",
+      "title": "Workout Logger",
+      "description": "Strength training log on SQLite with personal records, estimated 1RM, progress charts and CSV/JSON import-export.",
       "tags": [
         "Python",
-        "Machine Learning",
-        "NLP"
-      ],
-      "repo": "https://github.com/NoT-Guerra/hate-speech-classifier"
-    },
-    {
-      "title": "daily-cli",
-      "description": "Terminal morning briefing (weather, calendar, tasks, reminders) built from pluggable providers configured in TOML.",
-      "tags": [
-        "Python",
+        "SQLite",
         "CLI"
       ],
-      "repo": "https://github.com/NoT-Guerra/daily-cli"
+      "repo": "https://github.com/NoT-Guerra/workout-logger",
+      "image": "assets/img/projects/workout.jpg"
+    },
+    {
+      "title": "Amazon Bestsellers Analysis",
+      "description": "Exploratory and statistical analysis of Amazon's top 50 books 2009-2019 with pandas and SciPy.",
+      "tags": [
+        "Python",
+        "Data Analysis"
+      ],
+      "repo": "https://github.com/NoT-Guerra/amazon-bestsellers-analysis",
+      "image": "assets/img/projects/bestsellers.jpg"
     },
     {
       "title": "Wardrobe Outfit App",
@@ -64,34 +173,6 @@
       "repo": "https://github.com/NoT-Guerra/wardrobe-outfit-app"
     },
     {
-      "title": "Voice Assistant",
-      "description": "Python voice assistant: ElevenLabs speech-to-text and voice, Claude for the answers, with a text mode for development.",
-      "tags": [
-        "Python",
-        "AI"
-      ],
-      "repo": "https://github.com/NoT-Guerra/voice-assistant"
-    },
-    {
-      "title": "Cafe Finder",
-      "description": "Find cafés near you on an OpenStreetMap map with Overpass search, distance sorting and amenity filters. No API key needed.",
-      "tags": [
-        "JavaScript",
-        "Maps"
-      ],
-      "repo": "https://github.com/NoT-Guerra/cafe-finder",
-      "demo": "https://not-guerra.github.io/cafe-finder/"
-    },
-    {
-      "title": "Amazon Bestsellers Analysis",
-      "description": "Exploratory and statistical analysis of Amazon's top 50 books 2009-2019 with pandas and SciPy.",
-      "tags": [
-        "Python",
-        "Data Analysis"
-      ],
-      "repo": "https://github.com/NoT-Guerra/amazon-bestsellers-analysis"
-    },
-    {
       "title": "Meal Planner",
       "description": "CLI that builds weekly meal plans from YAML recipes and a shopping list with unit conversion, pantry and aisles.",
       "tags": [
@@ -101,54 +182,39 @@
       "repo": "https://github.com/NoT-Guerra/meal-planner"
     },
     {
-      "title": "Workout Logger",
-      "description": "Strength training log on SQLite with personal records, estimated 1RM, progress charts and CSV/JSON import-export.",
+      "title": "daily-cli",
+      "description": "Terminal morning briefing (weather, calendar, tasks, reminders) built from pluggable providers configured in TOML.",
       "tags": [
         "Python",
-        "SQLite",
         "CLI"
       ],
-      "repo": "https://github.com/NoT-Guerra/workout-logger"
+      "repo": "https://github.com/NoT-Guerra/daily-cli"
     },
     {
-      "title": "University Marketplace",
-      "description": "Marketplace where students buy and sell textbooks and PDF notes, with admin panel and CSRF-protected API.",
-      "tags": [
-        "PHP",
-        "MySQL",
-        "Docker"
-      ],
-      "repo": "https://github.com/NoT-Guerra/Elaborato_Web"
-    },
-    {
-      "title": "Vehicle Rental Database",
-      "description": "19-table relational design for peer-to-peer vehicle rentals, analytical SQL queries and a PHP/PDO front end.",
-      "tags": [
-        "MySQL",
-        "PHP",
-        "Docker"
-      ],
-      "repo": "https://github.com/NoT-Guerra/Elaborato-di-DataBase"
-    },
-    {
-      "title": "Obesity Level Classification",
-      "description": "ML pipeline with nested cross-validation and a leakage-free experiment that uses lifestyle features only.",
+      "title": "Voice Assistant",
+      "description": "Python voice assistant: ElevenLabs speech-to-text and voice, Claude for the answers, with a text mode for development.",
       "tags": [
         "Python",
-        "Machine Learning"
+        "AI"
       ],
-      "repo": "https://github.com/NoT-Guerra/NoT-Guerra-ProgettoDataIntensiveClassificazioneLivelliObesita"
-    },
-    {
-      "title": "Agro-Bot",
-      "description": "2D farm management game in Java and Swing: fly a drone to plow, sow, water and sell crops. MVC, multithreaded game loop, JUnit 5.",
-      "tags": [
-        "Java",
-        "OOP"
-      ],
-      "repo": "https://github.com/NoT-Guerra/OOP26-agro-bot"
+      "repo": "https://github.com/NoT-Guerra/voice-assistant"
     }
   ],
+  "hackathons": [
+    {
+      "title": "Hate Speech Clustering",
+      "event": "Maggioli hackathon, 2022",
+      "description": "Rebuild of my team's hackathon challenge: unsupervised clustering of about 16,500 tweets from a public hate speech dataset (GloVe Twitter embeddings, UMAP, k-means) to surface recurring themes and targeted groups, with every cluster inspected and named by hand.",
+      "tags": [
+        "Python",
+        "NLP",
+        "Clustering"
+      ],
+      "repo": "https://github.com/NoT-Guerra/hate-speech-clustering",
+      "image": "assets/img/projects/clustering.jpg"
+    }
+  ],
+  "certifications": [],
   "skills": {
     "Languages": [
       "Java",
@@ -158,26 +224,39 @@
       "PHP",
       "SQL"
     ],
-    "Web": [
-      "React",
-      "Node.js / Express",
-      "Bootstrap",
-      "REST APIs"
-    ],
     "Data & ML": [
       "PyTorch",
       "Gymnasium",
       "Stable-Baselines3",
       "scikit-learn",
       "XGBoost",
-      "pandas"
+      "pandas",
+      "FastF1"
     ],
-    "Tools": [
-      "Git",
-      "Docker",
-      "GitHub Actions",
+    "Backend & Web": [
+      "Flask",
+      "FastAPI",
+      "Node.js / Express",
+      "React",
+      "REST APIs"
+    ],
+    "Databases": [
       "MySQL / MariaDB",
-      "Linux"
+      "SQLite",
+      "Relational modelling"
+    ],
+    "DevOps & Tools": [
+      "Git",
+      "Docker / Compose",
+      "GitHub Actions",
+      "Linux",
+      "pytest"
+    ],
+    "Soft skills": [
+      "Teamwork",
+      "Technical writing",
+      "Problem solving",
+      "Learning fast"
     ]
   }
 }

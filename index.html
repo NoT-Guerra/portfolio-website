@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nicholas Guerra · Software Engineer</title>
   <meta name="description" content="Portfolio of Nicholas Guerra, Computer Science and Engineering graduate (University of Bologna). Software engineering, reinforcement learning and motorsport software.">
+  <meta property="og:title" content="Nicholas Guerra · Software Engineer">
+  <meta property="og:description" content="Software engineering, reinforcement learning and motorsport software: projects, experience and certifications.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
-    // Apply the saved theme before first paint to avoid a flash
+    // Apply the saved theme before first paint to avoid a flash (dark is the default)
     const saved = localStorage.getItem("theme");
     if (saved) document.documentElement.dataset.theme = saved;
-    else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
   </script>
 </head>
 <body>
@@ -22,71 +23,186 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
       <ul id="nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark theme">◐</button></li>
+        <li class="nav-icons">
+          <a href="https://github.com/NoT-Guerra" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a href="mailto:nicho.guerra04@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9v11.6h16V6.4l-8 5.6-8-5.6ZM5.7 6l6.3 4.4L18.3 6H5.7Z"/></svg>
+          </a>
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
+        </li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
     <section id="top" class="hero container">
-      <p class="eyebrow">Software Engineer · Bologna / Cesena, Italy</p>
-      <h1>Hi, I'm <span class="accent">Nicholas Guerra</span>.</h1>
-      <p class="lead">I build software end to end, from databases to user interfaces, and I'm passionate about
-        <strong>reinforcement learning</strong>, <strong>data-driven engineering</strong> and
-        <strong>motorsport</strong> software: telemetry, race strategy and simulation.</p>
+      <div class="avatar" aria-hidden="true">NG</div>
+      <h1>Nicholas Guerra</h1>
+      <p class="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        Cesena, Italy
+      </p>
+      <p class="role">Software Engineer <span class="sep">·</span> Motorsport &amp; RL enthusiast</p>
+      <p class="lead">Computer Science and Engineering graduate from the University of Bologna. I build software
+        end to end, from databases to user interfaces, and I like it most when it meets data and
+        decisions: <strong>reinforcement learning</strong>, <strong>telemetry</strong> and
+        <strong>race strategy</strong>.</p>
       <div class="cta">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/NoT-Guerra" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn primary" href="#contact">Contact me</a>
+        <a class="btn" href="#projects">View projects</a>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to About">↓</a>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Background</h3>
+            <p>I graduated in <strong>Computer Science and Engineering</strong> at the University of Bologna
+              (Cesena campus) in November 2026. My thesis implemented <strong>Multi-Agent PPO</strong> from
+              scratch to coordinate a fleet of drones, and during my internship I used PPO to rank
+              anomalies from analysts' feedback behind a Flask dashboard.</p>
+            <p>At university I worked in teams on full-stack web apps, relational databases and a Java game,
+              always with version control, tests and code reviews.</p>
+          </div>
+          <div class="panel">
+            <h3>Interests</h3>
+            <p>Motorsport is where engineering and data meet in real time, and that is where I want to work:
+              <strong>telemetry analysis</strong>, <strong>race strategy</strong> and <strong>simulation</strong>.
+              I analyse real F1 sessions with FastF1 and I built a strategy simulator calibrated on them.</p>
+            <p>I'm looking for a role as a <strong>software engineer</strong> or as a
+              <strong>software / data engineer in motorsport</strong>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="about" class="container section">
-      <h2>About</h2>
-      <div class="about-grid">
-        <p>I graduated in <strong>Computer Science and Engineering</strong> at the University of Bologna
-          (Cesena campus) in November 2026. My bachelor's thesis implemented <strong>Multi-Agent PPO</strong>
-          from scratch to coordinate a fleet of drones, and during my internship I applied PPO to rank
-          anomalies from user feedback behind a Flask dashboard.</p>
-        <p>I enjoy turning messy data into decisions, writing tested and readable code, and shipping
-          things that run with one command (Docker, CI). I'm looking for a role as a
-          <strong>software engineer</strong> or as a <strong>software / data engineer in motorsport</strong>.</p>
+    <section id="focus" class="section tinted">
+      <div class="container">
+        <h2>Current Focus</h2>
+        <div class="focus-grid">
+          <article class="focus-item">
+            <span class="focus-icon" aria-hidden="true">🏎️</span>
+            <h3>Motorsport software</h3>
+            <p>Turning F1 timing and telemetry into engineering answers: pace, tyre degradation, pit loss and strategy.</p>
+          </article>
+          <article class="focus-item">
+            <span class="focus-icon" aria-hidden="true">🤖</span>
+            <h3>Reinforcement learning</h3>
+            <p>From multi-agent PPO for drones to agents that decide when to pit or which anomaly matters first.</p>
+          </article>
+          <article class="focus-item">
+            <span class="focus-icon" aria-hidden="true">🐳</span>
+            <h3>Shipping reliable code</h3>
+            <p>Tests, CI on every push and Docker images, so a project runs with one command on any machine.</p>
+          </article>
+          <article class="focus-item">
+            <span class="focus-icon" aria-hidden="true">📜</span>
+            <h3>Certifications</h3>
+            <p>Studying for my first professional certifications, to back the projects with recognised credentials.</p>
+          </article>
+        </div>
       </div>
-      <ul class="facts">
-        <li><span>🎓</span> B.Sc. Computer Science and Engineering, UniBo, 2026</li>
-        <li><span>🤖</span> Thesis: Multi-Agent RL for cooperative UAV navigation</li>
-        <li><span>🏎️</span> Interested in race engineering and telemetry</li>
-      </ul>
     </section>
 
-    <section id="projects" class="container section">
-      <h2>Projects</h2>
-      <div class="filters" role="group" aria-label="Filter projects by tag" id="filters"></div>
-      <div class="grid" id="project-grid" aria-live="polite">
-        <noscript><p>Enable JavaScript to see the project list, or browse <a href="https://github.com/NoT-Guerra?tab=repositories">my repositories on GitHub</a>.</p></noscript>
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills" id="skills-list"></div>
       </div>
     </section>
 
-    <section id="skills" class="container section">
-      <h2>Skills</h2>
-      <div class="skills" id="skills-list"></div>
+    <section id="experience" class="section tinted">
+      <div class="container">
+        <h2>Experience &amp; Education</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Software Engineering Intern</h3>
+            <p class="meta">ONIT · Internship</p>
+            <p>Applied reinforcement learning (PPO) to rank detected anomalies using analysts' feedback, and
+              built the Flask dashboard used to review them.</p>
+          </li>
+          <li>
+            <h3>Bachelor's Thesis: Multi-Agent RL for Cooperative UAV Navigation</h3>
+            <p class="meta">University of Bologna · 2026</p>
+            <p>MAPPO implemented from scratch in PyTorch, with three-phase training and multi-seed benchmarks
+              against centralized PPO on CPU, RAM and success rate.</p>
+          </li>
+          <li>
+            <h3>B.Sc. Computer Science and Engineering</h3>
+            <p class="meta">University of Bologna, Cesena campus · graduated November 2026</p>
+            <p>Software engineering, algorithms, databases, networks, operating systems, machine learning
+              and data-intensive applications.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="contact" class="container section contact">
-      <h2>Contact</h2>
-      <p>Open to opportunities in software engineering and motorsport. The fastest way to reach me:</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:nicho.guerra04@gmail.com">nicho.guerra04@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener">LinkedIn</a>
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects by tag" id="filters"></div>
+        <div class="grid" id="project-grid" aria-live="polite">
+          <noscript><p>Enable JavaScript to see the project list, or browse <a href="https://github.com/NoT-Guerra?tab=repositories">my repositories on GitHub</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="hackathons" class="section tinted">
+      <div class="container">
+        <h2>Hackathons</h2>
+        <div class="grid" id="hackathon-grid"></div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2>Certifications</h2>
+        <div id="cert-list" class="cert-list"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section tinted">
+      <div class="container">
+        <h2>Get In Touch</h2>
+        <p class="section-lead">Open to opportunities in software engineering and motorsport. Drop me a line.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:nicho.guerra04@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9v11.6h16V6.4l-8 5.6-8-5.6ZM5.7 6l6.3 4.4L18.3 6H5.7Z"/></svg>
+            <h3>Email</h3>
+            <p>nicho.guerra04@gmail.com</p>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/nicholas-guerra-42b8b3272/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            <h3>LinkedIn</h3>
+            <p>Nicholas Guerra</p>
+          </a>
+          <a class="contact-card" href="https://github.com/NoT-Guerra" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <h3>GitHub</h3>
+            <p>NoT-Guerra</p>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="container footer">
-    <p>© <span id="year"></span> Nicholas Guerra · Built with plain HTML, CSS and JavaScript · <a href="https://github.com/NoT-Guerra/portfolio-website">Source</a></p>
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Nicholas Guerra · Built with plain HTML, CSS and JavaScript · <a href="https://github.com/NoT-Guerra/portfolio-website">Source</a></p>
+    </div>
   </footer>
 
   <script type="module" src="assets/js/main.js"></script>
