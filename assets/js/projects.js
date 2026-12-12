@@ -10,6 +10,15 @@ export function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+/** Keep only http(s) or same-site relative URLs, so a typo like "javascript:..." in
+ * projects.json can never become a clickable script link. Returns "" otherwise. */
+export function safeUrl(value) {
+  const url = String(value ?? "").trim();
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && !url.startsWith("//")) return url;
+  return "";
+}
+
 /** Unique tags sorted by how many projects use them (ties alphabetical). */
 export function collectTags(projects) {
   const counts = new Map();
@@ -34,12 +43,15 @@ export function initials(title) {
 /** HTML for one project (or hackathon) card. All user-provided strings are escaped. */
 export function projectCard(p) {
   const tags = (p.tags ?? []).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+  const repo = safeUrl(p.repo);
+  const demo = safeUrl(p.demo);
+  const image = safeUrl(p.image);
   const links = [
-    p.repo && `<a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener">Code ↗</a>`,
-    p.demo && `<a href="${escapeHtml(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>`,
+    repo && `<a href="${escapeHtml(repo)}" target="_blank" rel="noopener">Code ↗</a>`,
+    demo && `<a href="${escapeHtml(demo)}" target="_blank" rel="noopener">Live demo ↗</a>`,
   ].filter(Boolean).join("");
-  const media = p.image
-    ? `<div class="card-media"><img src="${escapeHtml(p.image)}" alt="Preview of ${escapeHtml(p.title)}" loading="lazy" width="800" height="500"></div>`
+  const media = image
+    ? `<div class="card-media"><img src="${escapeHtml(image)}" alt="Preview of ${escapeHtml(p.title)}" loading="lazy" width="800" height="500"></div>`
     : `<div class="card-media placeholder" aria-hidden="true">${escapeHtml(initials(p.title))}</div>`;
   const badgeClass = p.label === "Motorsport" ? "badge motorsport" : "badge";
   const label = p.label ?? (p.featured ? "Featured" : "");
@@ -65,8 +77,9 @@ export function certificationsHtml(certs = []) {
   return certs
     .map((c) => {
       const meta = [c.issuer, c.date].filter(Boolean).map(escapeHtml).join(" · ");
-      const title = c.url
-        ? `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener">${escapeHtml(c.title)} ↗</a>`
+      const url = safeUrl(c.url);
+      const title = url
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(c.title)} ↗</a>`
         : escapeHtml(c.title);
       return `<article class="cert"><span class="cert-icon" aria-hidden="true">📜</span>
   <div><h3>${title}</h3><p>${meta}</p></div></article>`;
