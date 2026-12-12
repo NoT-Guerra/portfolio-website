@@ -186,15 +186,6 @@
         "CLI"
       ],
       "repo": "https://github.com/NoT-Guerra/daily-cli"
-    },
-    {
-      "title": "Voice Assistant",
-      "description": "Python voice assistant: ElevenLabs speech-to-text and voice, Claude for the answers, with a text mode for development.",
-      "tags": [
-        "Python",
-        "AI"
-      ],
-      "repo": "https://github.com/NoT-Guerra/voice-assistant"
     }
   ],
   "hackathons": [
