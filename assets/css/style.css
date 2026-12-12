@@ -6,34 +6,38 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 [data-theme="dark"] {
-  --bg: #050a18;
-  --bg-2: #0b1428;
-  --surface: #111c33;
-  --surface-2: #17243f;
-  --border: #22314f;
-  --text: #f1f5f9;
-  --muted: #a3b1c6;
-  --accent: #3ab7f5;        /* sky blue */
-  --accent-strong: #0c86c7;
-  --accent-soft: rgba(58, 183, 245, 0.12);
-  --hot: #ff5a47;           /* racing red, used sparingly */
-  --tint: rgba(17, 28, 51, 0.55);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg: #0c0d10;            /* carbon */
+  --bg-2: #121317;
+  --surface: #17191e;
+  --surface-2: #1f2228;
+  --border: #2b2f37;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #ff3b2f;        /* racing red */
+  --accent-strong: #d92a1f;
+  --accent-soft: rgba(255, 59, 47, 0.12);
+  --hot: #ffb627;           /* signal amber */
+  --hot-ink: #1a1200;
+  --tint: rgba(255, 255, 255, 0.025);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --weave: rgba(255, 255, 255, 0.035);
 }
 [data-theme="light"] {
-  --bg: #f6f8fc;
-  --bg-2: #eaf0f8;
+  --bg: #fafaf9;
+  --bg-2: #f2f1ef;
   --surface: #ffffff;
-  --surface-2: #f1f5fb;
-  --border: #dbe3ef;
-  --text: #0f172a;
-  --muted: #526079;
-  --accent: #0773b4;
-  --accent-strong: #075f94;
-  --accent-soft: rgba(7, 115, 180, 0.08);
-  --hot: #d62d1f;
-  --tint: rgba(219, 227, 239, 0.45);
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --surface-2: #f4f3f1;
+  --border: #e4e2de;
+  --text: #18181b;
+  --muted: #57575f;
+  --accent: #c8231a;
+  --accent-strong: #a91c14;
+  --accent-soft: rgba(200, 35, 26, 0.08);
+  --hot: #b26b00;
+  --hot-ink: #ffffff;
+  --tint: rgba(0, 0, 0, 0.025);
+  --shadow: 0 10px 30px rgba(24, 24, 27, 0.08);
+  --weave: rgba(0, 0, 0, 0.025);
 }
 
 /* ---------- Base ---------- */
@@ -66,8 +70,8 @@ svg { fill: currentColor; }
   border-bottom: 1px solid var(--border);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { font-weight: 800; font-size: 1.3rem; color: var(--accent); letter-spacing: 0.03em; }
-.brand span { color: var(--hot); }
+.brand { font-weight: 800; font-size: 1.3rem; color: var(--text); letter-spacing: 0.03em; }
+.brand span { color: var(--accent); }
 .brand:hover { text-decoration: none; }
 .nav-links { display: flex; gap: 1.4rem; align-items: center; list-style: none; margin: 0; padding: 0; }
 .nav-links a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
@@ -84,20 +88,27 @@ svg { fill: currentColor; }
 .hero {
   min-height: calc(100vh - 64px);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 4rem 0 3rem; position: relative;
+  text-align: center; padding: 4rem 0 3rem; position: relative; isolation: isolate;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, var(--weave) 0 6px, transparent 6px 12px),
+    repeating-linear-gradient(-45deg, var(--weave) 0 6px, transparent 6px 12px);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 .avatar {
   width: 96px; height: 96px; border-radius: 50%;
   display: grid; place-items: center; margin-bottom: 1.5rem;
-  font-weight: 800; font-size: 2rem; color: var(--accent);
+  font-weight: 800; font-size: 2rem; color: var(--text);
   background: var(--surface); border: 2px solid var(--accent);
   box-shadow: 0 0 0 6px var(--accent-soft);
 }
 .hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); margin: 0 0 0.6rem; letter-spacing: -0.01em; }
 .location { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); margin: 0 0 1.2rem; font-size: 0.95rem; }
 .location svg { width: 16px; height: 16px; }
-.role { color: var(--accent); font-size: clamp(1.15rem, 2.6vw, 1.45rem); font-weight: 600; margin: 0 0 1.2rem; }
-.role .sep { color: var(--hot); }
+.role { color: var(--hot); font-size: clamp(1.15rem, 2.6vw, 1.45rem); font-weight: 600; margin: 0 0 1.2rem; }
+.role .sep { color: var(--accent); }
 .lead { font-size: 1.08rem; color: var(--muted); max-width: 44rem; margin: 0 auto; }
 .lead strong { color: var(--text); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
@@ -124,13 +135,15 @@ svg { fill: currentColor; }
 .section h2 { font-size: 1.9rem; margin: 0 0 2.2rem; text-align: center; }
 .section h2::after {
   content: ""; display: block; width: 48px; height: 3px; margin: 0.7rem auto 0;
-  border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--hot));
+  border-radius: 2px; background: linear-gradient(90deg, var(--accent) 0 60%, var(--hot) 60% 100%);
 }
 .section-lead { text-align: center; color: var(--muted); margin: -1rem auto 2rem; max-width: 40rem; }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.panel h3, .focus-item h3, .timeline h3 { color: var(--accent); margin: 0 0 0.6rem; font-size: 1.15rem; }
+.panel h3, .focus-item h3, .timeline h3 { color: var(--text); margin: 0 0 0.6rem; font-size: 1.15rem; }
 .panel p { color: var(--muted); margin: 0 0 0.9rem; }
+.panel h3 { border-left: 3px solid var(--accent); padding-left: 0.6rem; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
 .panel strong { color: var(--text); }
 
 /* ---------- Focus ---------- */
@@ -140,12 +153,13 @@ svg { fill: currentColor; }
   padding: 1.4rem; transition: transform 0.15s, border-color 0.15s;
 }
 .focus-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+.focus-item { border-top: 3px solid var(--accent); }
 .focus-item p { color: var(--muted); margin: 0; font-size: 0.95rem; }
 .focus-icon { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
 
 /* ---------- Skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.6rem 2.5rem; }
-.skill-group h3 { margin: 0 0 0.7rem; font-size: 1.05rem; color: var(--accent); }
+.skill-group h3 { margin: 0 0 0.7rem; font-size: 1.05rem; color: var(--hot); }
 .skill-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .skill-group li {
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
@@ -161,7 +175,7 @@ svg { fill: currentColor; }
   width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
-.timeline .meta { color: var(--text); font-weight: 600; font-size: 0.92rem; margin: 0 0 0.4rem; }
+.timeline .meta { color: var(--hot); font-weight: 600; font-size: 0.92rem; margin: 0 0 0.4rem; }
 .timeline p { color: var(--muted); margin: 0; }
 
 /* ---------- Projects ---------- */
@@ -191,7 +205,8 @@ svg { fill: currentColor; }
     var(--surface-2);
 }
 .card-body { display: flex; flex-direction: column; flex: 1; padding: 1.2rem 1.3rem 1.3rem; }
-.card h3 { margin: 0 0 0.2rem; font-size: 1.15rem; color: var(--accent); }
+.card h3 { margin: 0 0 0.2rem; font-size: 1.15rem; color: var(--text); }
+.card:hover h3 { color: var(--accent); }
 .card .event { margin: 0 0 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--text); }
 .card p.desc { color: var(--muted); margin: 0.4rem 0 1rem; flex: 1; font-size: 0.94rem; }
 .badge {
@@ -199,11 +214,11 @@ svg { fill: currentColor; }
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: #fff; background: var(--accent-strong); padding: 0.2rem 0.6rem; border-radius: 999px;
 }
-.badge.motorsport { background: var(--hot); }
+.badge.motorsport { background: var(--hot); color: var(--hot-ink); }
 .tags { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li {
-  font-size: 0.75rem; font-weight: 600; color: var(--accent);
-  background: var(--accent-soft); padding: 0.15rem 0.6rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border); padding: 0.1rem 0.6rem; border-radius: 999px;
 }
 .links { display: flex; gap: 1.2rem; font-weight: 600; font-size: 0.92rem; }
 
