@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { collectTags, escapeHtml, filterProjects, projectCard } from "../assets/js/projects.js";
+import { certificationsHtml, collectTags, escapeHtml, filterProjects, initials, projectCard } from "../assets/js/projects.js";
 
 const sample = [
   { title: "A", description: "a", tags: ["Python", "ML"] },
@@ -32,6 +32,31 @@ test("projectCard escapes content and renders links", () => {
   assert.ok(!html.includes("Live demo"));
 });
 
+test("projectCard renders an image or an initials placeholder", () => {
+  const withImage = projectCard({ title: "A", description: "d", image: "assets/img/a.jpg", label: "Motorsport" });
+  assert.ok(withImage.includes('src="assets/img/a.jpg"'));
+  assert.ok(withImage.includes('loading="lazy"'));
+  assert.ok(withImage.includes("badge motorsport"));
+  const without = projectCard({ title: "Meal Planner", description: "d" });
+  assert.ok(without.includes("placeholder"));
+  assert.ok(without.includes(">MP<"));
+  assert.ok(!without.includes("badge"));
+});
+
+test("initials takes the first letters of the first two words", () => {
+  assert.equal(initials("Race Strategy Simulator"), "RS");
+  assert.equal(initials("daily-cli"), "DC");
+  assert.equal(initials(""), "?");
+});
+
+test("certificationsHtml shows a placeholder when empty and escapes entries", () => {
+  assert.ok(certificationsHtml([]).includes("In progress"));
+  const html = certificationsHtml([{ title: "<x>", issuer: "Org", date: "2027", url: "https://example.com" }]);
+  assert.ok(html.includes("&lt;x&gt;"));
+  assert.ok(html.includes("Org · 2027"));
+  assert.ok(html.includes('href="https://example.com"'));
+});
+
 test("projects.json is valid and complete", () => {
   const data = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url)));
   assert.ok(data.projects.length > 0);
@@ -39,5 +64,11 @@ test("projects.json is valid and complete", () => {
     for (const key of ["title", "description", "tags", "repo"]) assert.ok(p[key], `${p.title}: missing ${key}`);
     assert.match(p.repo, /^https:\/\/github\.com\/NoT-Guerra\//);
   }
+  for (const p of [...data.projects, ...data.hackathons]) {
+    if (p.image) assert.ok(existsSync(new URL(`../${p.image}`, import.meta.url)), `${p.title}: missing image ${p.image}`);
+  }
+  for (const h of data.hackathons) assert.ok(h.title && h.event && h.description, "hackathon fields");
+  assert.ok(Array.isArray(data.certifications));
+  for (const c of data.certifications) assert.ok(c.title && c.issuer, "certification needs title and issuer");
   assert.ok(Object.keys(data.skills).length > 0);
 });

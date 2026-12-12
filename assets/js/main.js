@@ -1,8 +1,10 @@
-import { collectTags, escapeHtml, filterProjects, projectCard } from "./projects.js";
+import { certificationsHtml, collectTags, escapeHtml, filterProjects, projectCard } from "./projects.js";
 
 const grid = document.getElementById("project-grid");
 const filters = document.getElementById("filters");
 const skills = document.getElementById("skills-list");
+const hackathons = document.getElementById("hackathon-grid");
+const certs = document.getElementById("cert-list");
 
 async function loadData() {
   const res = await fetch("data/projects.json");
@@ -72,10 +74,13 @@ setupMenu();
 setupReveal();
 
 loadData()
-  .then(({ projects, skills: groups }) => {
+  .then(({ projects, skills: groups, hackathons: events = [], certifications = [] }) => {
     renderFilters(projects);
     renderProjects(projects, "All");
     renderSkills(groups);
+    hackathons.innerHTML = events.map(projectCard).join("");
+    if (!events.length) document.getElementById("hackathons").hidden = true;
+    certs.innerHTML = certificationsHtml(certifications);
   })
   .catch((err) => {
     grid.innerHTML = `<p>Could not load projects (${escapeHtml(err.message)}). See
