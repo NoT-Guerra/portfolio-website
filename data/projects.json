@@ -148,7 +148,6 @@
         "SQLite",
         "CLI"
       ],
-      "repo": "https://github.com/NoT-Guerra/workout-logger",
       "image": "assets/img/projects/workout.jpg"
     },
     {
@@ -158,7 +157,6 @@
         "Python",
         "Data Analysis"
       ],
-      "repo": "https://github.com/NoT-Guerra/amazon-bestsellers-analysis",
       "image": "assets/img/projects/bestsellers.jpg"
     },
     {
@@ -178,8 +176,7 @@
       "tags": [
         "Python",
         "CLI"
-      ],
-      "repo": "https://github.com/NoT-Guerra/meal-planner"
+      ]
     },
     {
       "title": "daily-cli",
